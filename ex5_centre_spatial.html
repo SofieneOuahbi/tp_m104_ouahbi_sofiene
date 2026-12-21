@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ex4_centre_spatial — MOTIFS·VIVANTS</title>
+</head>
+<body>
+  <center>
+  <h1>Serre martienne-Rapport du soir</h1></center>
+  <hr> <h2>Identification:</h2>
+  <hr>
+  <form method="post">
+    <label for="nom">Nom:</label>
+    <input type="text" id="nom" name="nom">
+        <label for="code">Code confidentiel:</label>
+   <hr> <input type="number" id="code" name="code">
+    <hr>
+    <h2>Releve:</h2>
+  <hr>
+    <label for="Date">Date de releve:</label>
+    <input type="date" id="Date" name="Date">
+    <label for="time">Haure de releve:</label>
+    <input type="time" id="time" name="time">
+    <label for="pla">Plante:</label>
+    <input type="text" id="pla" name="pla">
+    <hr>
+    <h2>Etat general:</h2>
+    <hr>
+    <input type="radio" id="bon" name="type:" value="bon" required>
+    <label for="bon">Bon</label>
+    <input type="radio" id="moyene" name="type:" value="moyene">
+    <label for="moyene">Moyene</label>
+    <input type="radio" id="critique" name="type:" value="critique" required>
+    <label for="critique">Critique</label>
+    <hr> 
+    photos et l'observations:
+    <hr>
+    <label for="file">Photos:</label>
+  <input type="file" id="file" name="file">
+    <label for="observation">Observation:</label>
+    <input type="text" id="observation" name="observation">
+    <input type="submit" value="Envoyer">
+    <input type="reset" value="Recommencer">
+    
+  </form>
+    
+  
+</body>
+</html>

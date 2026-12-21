@@ -1,2 +1,3 @@
-# tp_m104_ouahbi_sofiene
-Projet HTML/CSS — M104 · CMC Guelmim
+# MOTIFS·VIVANTS
+
+Projet HTML/CSS synchronisé depuis **QuickLab2.0 (M104 · CMC Guelmim — OFPPT)**.

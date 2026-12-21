@@ -1,0 +1,491 @@
+/* ==========================================================================
+   QuickLab2.0 — Design Kit M104 (MOTIFS·VIVANTS)
+   Fichier CSS fourni en lecture seule : stylise automatiquement tes balises HTML5.
+   ========================================================================== */
+
+:root {
+  --brand: #B23A2E;
+  --brand-2: #1E1E24;
+  --bg: #FBF6F2;
+  --ink: #1B1918;
+  --accent: #E07A5F;
+  --surface: #FFFFFF;
+  --radius: 0px;
+  --line: rgba(15, 23, 42, 0.12);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background-color: var(--bg);
+  line-height: 1.65;
+  font-size: 16px;
+}
+
+/* En-tête héro fourni */
+body > header {
+  position: relative;
+  padding: 2.75rem clamp(1.25rem, 4vw, 3.5rem);
+  color: #FFFFFF;
+  background-color: var(--brand);
+  background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.05) 0 14px, transparent 14px 28px), linear-gradient(125deg, var(--brand) 0%, var(--brand-2) 100%);
+  background-size: auto, cover;
+  border-bottom: 4px solid var(--accent);
+}
+
+body > header > * {
+  max-width: 1140px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body > header img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  display: block;
+  margin-left: max(0px, calc((100% - 1140px) / 2));
+  margin-bottom: 1rem;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+body > header h1 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+body > header p {
+  margin: 0.25rem auto;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 72ch;
+}
+
+body > header small {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.28);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius);
+}
+
+/* Barre de navigation */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 0.65rem clamp(1.25rem, 4vw, 3.5rem);
+  backdrop-filter: blur(8px);
+}
+
+nav ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1140px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+}
+
+nav li {
+  margin: 0;
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.45rem 0.95rem;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink);
+  transition: all 0.18s ease;
+  border-radius: 0px; border: 1px solid rgba(15,23,42,0.08);
+}
+
+nav a:hover,
+nav a:focus-visible {
+  color: #FFFFFF;
+  background: var(--brand);
+  border-color: var(--accent);
+}
+
+/* Contenu principal + disposition responsive avec <aside> */
+main {
+  max-width: 1140px;
+  margin: 2rem auto;
+  padding: 0 clamp(1.25rem, 4vw, 2rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  main:has(> aside) {
+    grid-template-columns: minmax(0, 2.15fr) minmax(260px, 1fr);
+  }
+  main:has(> aside) > section,
+  main:has(> aside) > table,
+  main:has(> aside) > figure,
+  main:has(> aside) > details,
+  main:has(> aside) > form {
+    grid-column: 1;
+  }
+  main:has(> aside) > aside {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    position: sticky;
+    top: 4.4rem;
+  }
+}
+
+main section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  animation: qlFadeIn 0.35s ease both;
+}
+
+section h2 {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--brand);
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+section h2::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  display: inline-block;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+section p {
+  margin: 0 0 0.85rem;
+  color: var(--ink);
+}
+
+/* Articles en cartes côte à côte */
+section:has(> article) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+section:has(> article) > h2,
+section:has(> article) > p {
+  grid-column: 1 / -1;
+}
+
+article {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--brand-2);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.25rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+article:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+}
+
+article h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+article p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Zone latérale <aside> */
+aside {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.5rem;
+}
+
+aside h2,
+aside h3 {
+  margin: 0 0 0.9rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand);
+}
+
+aside dl {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+aside dt {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+}
+
+aside dd {
+  margin: 0.1rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--brand);
+  padding-bottom: 0.65rem;
+  border-bottom: 1px dashed var(--line);
+}
+
+aside ul,
+aside ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.15rem;
+}
+
+aside li {
+  margin-bottom: 0.45rem;
+  font-size: 0.93rem;
+}
+
+/* Listes, figures, tableaux, accordéons */
+ul, ol {
+  padding-left: 1.35rem;
+  margin: 0.5rem 0 1rem;
+}
+
+li {
+  margin-bottom: 0.35rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+figure {
+  margin: 1.25rem 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+figcaption {
+  padding: 0.65rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #475569;
+  border-top: 1px solid var(--line);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 0.93rem;
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--brand);
+  padding: 0 0 0.6rem;
+}
+
+thead th, th {
+  background: var(--brand);
+  color: #FFFFFF;
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+td {
+  padding: 0.65rem 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+tbody tr:nth-child(even) {
+  background: var(--bg);
+}
+
+details {
+  margin: 0.85rem 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 0.75rem 1rem;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+details[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+mark {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  color: var(--ink);
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+time {
+  font-weight: 600;
+  color: var(--brand-2);
+}
+
+blockquote {
+  margin: 1rem 0;
+  padding: 0.85rem 1.15rem;
+  background: var(--bg);
+  border-left: 4px solid var(--accent);
+  font-style: italic;
+}
+
+/* Formulaires (aperçu Partie 2) */
+form {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  padding: 1.15rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+button, input[type="submit"] {
+  justify-self: start;
+  padding: 0.6rem 1.25rem;
+  background: var(--brand);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover, input[type="submit"]:hover {
+  background: var(--brand-2);
+}
+
+/* Pied de page */
+body > footer {
+  margin-top: 3rem;
+  padding: 1.75rem clamp(1.25rem, 4vw, 3.5rem);
+  background: #0A1224;
+  color: rgba(255, 255, 255, 0.88);
+  border-top: 3px solid var(--accent);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+body > footer p {
+  margin: 0.25rem auto;
+  max-width: 1140px;
+}
+
+@keyframes qlFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  nav { position: static; }
+  body > header, body > footer { break-inside: avoid; }
+}
